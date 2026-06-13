@@ -1,0 +1,6 @@
+good_pose
+bad_pose
+selfie_pose
+fashion_pose
+professional_pose
+gym_pose

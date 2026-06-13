@@ -1,0 +1,6 @@
+indoor
+outdoor
+beach
+mountain
+street
+forest

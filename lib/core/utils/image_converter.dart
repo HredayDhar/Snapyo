@@ -27,6 +27,15 @@ class ImageConverterPayload {
 class ImageConverter {
   const ImageConverter._();
 
+  static Size imageSize(CameraImage image) {
+    return Size(image.width.toDouble(), image.height.toDouble());
+  }
+
+  static InputImageRotation rotation(CameraDescription camera) {
+    return InputImageRotationValue.fromRawValue(camera.sensorOrientation) ??
+        InputImageRotation.rotation0deg;
+  }
+
   static InputImage toInputImage(CameraImage image, CameraDescription camera) {
     final payload = ImageConverterPayload(
       planeBytes: image.planes.map((e) => e.bytes).toList(growable: false),
@@ -53,9 +62,9 @@ InputImage _buildInputImage(ImageConverterPayload payload) {
   final rotation =
       InputImageRotationValue.fromRawValue(payload.sensorOrientation) ??
       InputImageRotation.rotation0deg;
-  final bytes = Uint8List.fromList(
-    payload.planeBytes.expand((e) => e).toList(),
-  );
+  final bytes = payload.planeBytes.length == 1
+      ? payload.planeBytes.first
+      : Uint8List.fromList(payload.planeBytes.expand((e) => e).toList());
 
   return InputImage.fromBytes(
     bytes: bytes,
